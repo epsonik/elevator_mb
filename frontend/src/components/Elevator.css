@@ -1,0 +1,140 @@
+.elevator {
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 10px;
+  background-color: #f9f9f9;
+  min-width: 200px;
+}
+
+.elevator-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.elevator-header h3 {
+  margin: 0;
+  font-size: 1.2em;
+}
+
+.direction {
+  font-size: 1.5em;
+  font-weight: bold;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #eee;
+}
+
+.direction.up {
+  color: #28a745;
+  animation: pulse-up 1s infinite;
+}
+
+.direction.down {
+  color: #dc3545;
+  animation: pulse-down 1s infinite;
+}
+
+.direction.idle {
+  color: #6c757d;
+}
+
+@keyframes pulse-up {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes pulse-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+.elevator-info {
+  margin-bottom: 15px;
+}
+
+.elevator-info > div {
+  margin: 5px 0;
+}
+
+.current-floor {
+  font-size: 1.1em;
+}
+
+.status {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  text-transform: capitalize;
+}
+
+.status.moving {
+  background-color: #28a745;
+  color: white;
+}
+
+.status.idle {
+  background-color: #6c757d;
+  color: white;
+}
+
+.status.doors_opening,
+.status.doors_closing {
+  background-color: #ffc107;
+  color: black;
+}
+
+.targets {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.floor-selector {
+  margin-top: 10px;
+}
+
+.floor-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.floor-button {
+  padding: 8px;
+  border: 1px solid #ccc;
+  background-color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.floor-button:hover:not(:disabled) {
+  background-color: #007bff;
+  color: white;
+  transform: scale(1.05);
+}
+
+.floor-button.current {
+  background-color: #28a745;
+  color: white;
+  cursor: not-allowed;
+}
+
+.floor-button.target {
+  background-color: #ffc107;
+  border-color: #ff9800;
+}
+
+.floor-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

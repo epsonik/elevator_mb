@@ -1,0 +1,99 @@
+.floor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid #ddd;
+  background-color: white;
+  transition: background-color 0.2s;
+}
+
+.floor:hover {
+  background-color: #f8f9fa;
+}
+
+.floor:last-child {
+  border-bottom: none;
+}
+
+.floor-number {
+  min-width: 80px;
+  font-size: 1.1em;
+}
+
+.call-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.call-button {
+  padding: 8px 16px;
+  border: 2px solid #007bff;
+  background-color: white;
+  color: #007bff;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 0.95em;
+  transition: all 0.2s;
+  min-width: 80px;
+}
+
+.call-button:hover:not(:disabled) {
+  background-color: #007bff;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+.call-button.up {
+  border-color: #28a745;
+  color: #28a745;
+}
+
+.call-button.up:hover:not(:disabled) {
+  background-color: #28a745;
+  color: white;
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.call-button.down {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+.call-button.down:hover:not(:disabled) {
+  background-color: #dc3545;
+  color: white;
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+.call-button.pressed {
+  animation: pulse 1s infinite;
+  opacity: 0.7;
+}
+
+.call-button.up.pressed {
+  background-color: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.call-button.down.pressed {
+  background-color: #dc3545;
+  color: white;
+  border-color: #dc3545;
+}
+
+.call-button:disabled {
+  cursor: not-allowed;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}

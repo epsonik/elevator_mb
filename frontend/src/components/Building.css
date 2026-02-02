@@ -1,0 +1,114 @@
+.building {
+  border: 2px solid #333;
+  border-radius: 8px;
+  background-color: #f5f5f5;
+  margin: 20px auto;
+  max-width: 900px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.building-header {
+  background-color: #282c34;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  border-radius: 6px 6px 0 0;
+}
+
+.building-header h2 {
+  margin: 0;
+}
+
+.building-visualization {
+  display: flex;
+  position: relative;
+}
+
+.floors-container {
+  flex: 1;
+  background-color: white;
+  border-right: 2px solid #333;
+}
+
+.elevators-shaft {
+  width: 300px;
+  position: relative;
+  background: linear-gradient(to right, #e0e0e0 0%, #f5f5f5 50%, #e0e0e0 100%);
+  background-size: 80px 100%;
+  min-height: 600px;
+}
+
+.elevator-car {
+  position: absolute;
+  width: 70px;
+  height: 55px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 3px solid #333;
+  border-radius: 8px;
+  transition: bottom 0.8s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.elevator-car.moving {
+  animation: elevator-move 0.8s ease-in-out;
+}
+
+.elevator-car.doors_opening,
+.elevator-car.doors_closing {
+  animation: doors-animation 0.5s ease-in-out;
+}
+
+.elevator-car-content {
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+
+.elevator-car-id {
+  font-size: 1.2em;
+  margin-bottom: 2px;
+}
+
+.elevator-car-direction {
+  font-size: 1.4em;
+}
+
+@keyframes elevator-move {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes doors-animation {
+  0%, 100% {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.6);
+  }
+}
+
+/* Add visual floor indicators in shaft */
+.elevators-shaft::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 58px,
+    #999 58px,
+    #999 60px
+  );
+  pointer-events: none;
+  opacity: 0.3;
+}
